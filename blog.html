@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>TechTrove – Blog | Tech News, Reviews & Insights</title>
+<!-- Professional Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+<style>
+  /* ========== GLOBAL VARIABLES & RESET ========== */
+  :root {
+    --teal:      #009B8D;
+    --gold:      #F5A623;
+    --blue:      #1E6CF5;
+    --navy:      #0F2B3D;
+    --bg:        #F9FAFE;
+    --card:      #FFFFFF;
+    --text:      #1E293B;
+    --text-muted:#5A6B7F;
+    --border:    #E6EDF4;
+    --shadow:    0 6px 18px rgba(0,0,0,0.05);
+    --shadow-lg: 0 18px 32px rgba(0,0,0,0.08);
+    --radius:    20px;
+    --nav-h:     72px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'DM Sans', 'Montserrat', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+  a { text-decoration: none; color: inherit; }
+  img { display: block; max-width: 100%; }
+  button { font-family: inherit; cursor: pointer; border: none; background: none; }
+  
+  /* 90% width container for consistency */
+  .container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 5%;
+    width: 90%;
+  }
+
+  /* ========== NAVBAR ========== */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255,255,255,0.96);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    height: var(--nav-h);
+  }
+  .nav-inner {
+    height: 100%;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 28px;
+    width: 90%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 0;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    flex-shrink: 0;
+    height: auto;
+  }
+  .logo img {
+    height: 75px;
+    width: auto;
+    display: block;
+  }
+  .nav-links {
+    display: flex; align-items: center; gap: 28px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 14px; font-weight: 500; color: var(--text-muted);
+    transition: color .2s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content:''; position: absolute; bottom: -4px; left: 0;
+    width: 0; height: 2px;
+    background: linear-gradient(90deg, var(--teal), var(--gold));
+    border-radius: 2px;
+    transition: width .2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-actions { display: flex; align-items: center; gap: 12px; }
+  .nav-icon-btn {
+    width: 38px; height: 38px; border-radius: 12px;
+    background: var(--bg); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--text-muted); font-size: 16px;
+    transition: all 0.2s;
+  }
+  .nav-icon-btn:hover { background: var(--teal); color: #fff; border-color: var(--teal); }
+  .nav-icon-btn .badge {
+    position: absolute; top: -6px; right: -6px;
+    width: 17px; height: 17px; border-radius: 50%;
+    background: var(--gold); color: #fff;
+    font-size: 9px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .icon-wrap { position: relative; }
+  .hamburger { display: none; }
+
+  /* ========== BLOG HERO (90% width, consistent) ========== */
+  .blog-hero {
+    position: relative;
+    height: 38vh;
+    min-height: 320px;
+    max-height: 450px;
+    width: 90%;
+    margin: 32px auto 0 auto;
+    border-radius: 28px;
+    background-image: url('https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=1600&q=85&auto=format&fit=crop');
+    background-size: cover;
+    background-position: center 30%;
+    background-repeat: no-repeat;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .blog-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(95deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.3) 60%, rgba(0,0,0,0.1) 100%);
+    z-index: 1;
+    border-radius: 28px;
+  }
+  .blog-hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 600px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 48px;
+    color: #fff;
+  }
+  .blog-hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.18);
+    backdrop-filter: blur(8px);
+    border-radius: 60px;
+    padding: 5px 16px;
+    font-size: 12px;
+    font-weight: 500;
+    width: fit-content;
+    margin-bottom: 16px;
+    border: 1px solid rgba(255,255,255,0.2);
+  }
+  .blog-hero h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(32px, 4vw, 44px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+  .blog-hero p {
+    font-size: clamp(14px, 1.2vw, 16px);
+    color: rgba(255,255,255,0.9);
+    max-width: 480px;
+  }
+
+  /* ========== BLOG LAYOUT: MAIN + SIDEBAR ========== */
+  .blog-wrapper {
+    display: flex;
+    gap: 48px;
+    padding: 48px 0 60px;
+    width: 90%;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  .blog-main {
+    flex: 3;
+    min-width: 0;
+  }
+  .blog-sidebar {
+    flex: 1;
+    min-width: 280px;
+  }
+
+  /* 3 columns on desktop */
+  .posts-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+  .post-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    overflow: hidden;
+    transition: all 0.25s ease;
+  }
+  .post-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+  }
+  .post-img {
+    position: relative;
+    aspect-ratio: 16/9;
+    overflow: hidden;
+  }
+  .post-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+  }
+  .post-card:hover .post-img img { transform: scale(1.04); }
+  .post-category {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    background: var(--teal);
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 30px;
+    text-transform: uppercase;
+  }
+  .post-content {
+    padding: 20px;
+  }
+  .post-meta {
+    display: flex;
+    gap: 16px;
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+  }
+  .post-meta i { margin-right: 5px; }
+  .post-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 10px;
+    color: var(--text);
+    transition: color 0.2s;
+  }
+  .post-card:hover .post-title { color: var(--teal); }
+  .post-excerpt {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.5;
+    margin-bottom: 16px;
+  }
+  .read-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--teal);
+    transition: gap 0.2s;
+  }
+  .read-more i { font-size: 12px; transition: transform 0.2s; }
+  .read-more:hover { gap: 12px; }
+  .read-more:hover i { transform: translateX(3px); }
+
+  /* Sidebar widgets */
+  .sidebar-widget {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 24px;
+    margin-bottom: 32px;
+  }
+  .sidebar-widget:last-child { margin-bottom: 0; }
+  .widget-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--border);
+    position: relative;
+  }
+  .widget-title::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 50px;
+    height: 2px;
+    background: var(--teal);
+  }
+  /* search widget */
+  .search-widget {
+    display: flex;
+    border: 1px solid var(--border);
+    border-radius: 60px;
+    overflow: hidden;
+    background: white;
+  }
+  .search-widget input {
+    flex: 1;
+    border: none;
+    padding: 12px 18px;
+    font-size: 14px;
+    outline: none;
+    font-family: inherit;
+  }
+  .search-widget button {
+    background: var(--teal);
+    color: white;
+    width: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.2s;
+  }
+  .search-widget button:hover { opacity: 0.85; }
+  
+  /* collapsible categories on mobile - single version */
+  .mobile-filters {
+    display: none;
+  }
+  .categories-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+  }
+  .toggle-categories {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    padding: 6px 14px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--teal);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .categories-list-container {
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+  }
+  .cat-list {
+    list-style: none;
+    margin-top: 16px;
+  }
+  .cat-list li {
+    margin-bottom: 12px;
+  }
+  .cat-list a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    color: var(--text-muted);
+    transition: color 0.2s;
+    padding: 4px 0;
+  }
+  .cat-list a:hover { color: var(--teal); }
+  .cat-list span { color: var(--gold); font-weight: 600; }
+  
+  /* popular posts */
+  .popular-post {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 18px;
+    align-items: center;
+  }
+  .popular-img {
+    width: 65px;
+    height: 65px;
+    border-radius: 14px;
+    object-fit: cover;
+    background: #E2E8F0;
+  }
+  .popular-info h4 {
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 4px;
+  }
+  .popular-info .date {
+    font-size: 10px;
+    color: var(--text-muted);
+  }
+  /* newsletter */
+  .newsletter-text {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+  }
+  .newsletter-input {
+    display: flex;
+    border: 1px solid var(--border);
+    border-radius: 60px;
+    overflow: hidden;
+    margin-bottom: 12px;
+  }
+  .newsletter-input input {
+    flex: 1;
+    border: none;
+    padding: 12px 16px;
+    font-size: 13px;
+    outline: none;
+  }
+  .newsletter-input button {
+    background: var(--teal);
+    color: white;
+    padding: 0 18px;
+    font-weight: 600;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .newsletter-note {
+    font-size: 10px;
+    color: var(--text-muted);
+  }
+
+  /* Pagination */
+  .blog-pagination {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 48px;
+  }
+  .page-btn {
+    padding: 8px 16px;
+    border-radius: 40px;
+    background: white;
+    border: 1px solid var(--border);
+    font-weight: 500;
+    transition: all 0.2s;
+  }
+  .page-btn.active {
+    background: var(--teal);
+    color: white;
+    border-color: var(--teal);
+  }
+  .page-btn:hover:not(.active) {
+    border-color: var(--teal);
+    color: var(--teal);
+  }
+
+  footer {
+    background: #0F172A; color: rgba(255,255,255,0.65);
+    padding: 28px 24px;
+    text-align: center; font-size: 12.5px;
+    margin-top: 20px;
+  }
+  footer span { color: var(--gold); font-weight: 500; }
+
+  /* Responsive */
+  @media (max-width: 1100px) {
+    .posts-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  }
+  @media (max-width: 860px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .nav-inner { width: 95%; }
+    .container, .blog-wrapper { width: 95%; padding: 0 2%; }
+    .blog-hero { width: 95%; }
+    
+    /* Reorder: mobile filters at top, sidebar hidden */
+    .blog-wrapper {
+      flex-direction: column;
+      gap: 32px;
+    }
+    .blog-sidebar {
+      display: none;
+    }
+    .mobile-filters {
+      display: block;
+      width: 95%;
+      margin: 24px auto 0;
+    }
+    .categories-list-container {
+      max-height: 0;
+    }
+    .categories-list-container.open {
+      max-height: 500px;
+    }
+    .posts-grid { 
+      grid-template-columns: 1fr; 
+      gap: 20px; 
+    }
+    .blog-hero-content { padding: 40px 28px; }
+  }
+  @media (min-width: 861px) {
+    .mobile-filters { display: none; }
+    .blog-sidebar { display: block; }
+  }
+  @media (max-width: 550px) {
+    .posts-grid { gap: 16px; }
+    .post-title { font-size: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="logo">
+      <img src="imagebg.png" alt="TechTrove - Digital Solutions" />
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="shop.html">Shop</a></li>
+      <li><a href="#">Deals</a></li>
+      <li><a href="blog.html" style="color:var(--teal);">Blog</a></li>
+      <li><a href="#">Support</a></li>
+    </ul>
+    <div class="nav-actions">
+            <button class="nav-icon-btn" aria-label="Search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+
+        <button class="nav-icon-btn icon-wrap" aria-label="Profile">
+        <i class="fa-regular fa-user"></i>
+        </button>
+
+        <button class="nav-icon-btn icon-wrap" aria-label="Cart">
+        <i class="fa-solid fa-bag-shopping"></i>
+        <span class="badge">3</span>
+        </button>
+
+        <button class="nav-icon-btn hamburger" aria-label="Menu">
+        <i class="fa-solid fa-bars"></i>
+        </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Blog Hero Section (90% width) -->
+<section class="blog-hero">
+  <div class="blog-hero-content">
+    <div class="blog-hero-eyebrow"><i class="fa-regular fa-newspaper"></i> Tech insights & reviews</div>
+    <h1>Stories that <em style="color:var(--gold);">inspire</em> innovation</h1>
+    <p>Expert reviews, buying guides, and the latest tech trends — straight from Kenya’s trusted tech hub.</p>
+  </div>
+</section>
+
+<!-- MOBILE FILTERS SECTION (Single: Search + Collapsible Categories) -->
+<div class="mobile-filters">
+  <!-- Search widget -->
+  <div class="sidebar-widget" style="margin-bottom: 20px;">
+    <h3 class="widget-title">Search articles</h3>
+    <div class="search-widget">
+      <input type="text" id="mobileSearchInput" placeholder="Search blog posts...">
+      <button id="mobileSearchBtn"><i class="fa-solid fa-magnifying-glass"></i></button>
+    </div>
+  </div>
+  
+  <!-- Collapsible Categories (single, no duplication) -->
+  <div class="sidebar-widget">
+    <div class="categories-header" id="categoriesHeader">
+      <h3 class="widget-title" style="margin-bottom: 0; padding-bottom: 0; border-bottom: none;">Categories</h3>
+      <button class="toggle-categories" id="toggleCategoriesBtn">
+        <i class="fa-solid fa-chevron-down"></i> Expand
+      </button>
+    </div>
+    <div class="categories-list-container" id="categoriesListContainer">
+      <ul class="cat-list" id="mobileCategoryList"></ul>
+    </div>
+  </div>
+</div>
+
+<!-- Main Blog Content -->
+<div class="blog-wrapper">
+  <!-- MAIN POSTS GRID (3 columns on desktop) -->
+  <div class="blog-main">
+    <div class="posts-grid" id="postsGrid"></div>
+    <div class="blog-pagination" id="blogPagination"></div>
+  </div>
+
+  <!-- DESKTOP SIDEBAR (hidden on mobile) -->
+  <aside class="blog-sidebar">
+    <!-- Search Widget Desktop -->
+    <div class="sidebar-widget">
+      <h3 class="widget-title">Search articles</h3>
+      <div class="search-widget">
+        <input type="text" id="desktopSearchInput" placeholder="Search blog posts...">
+        <button id="desktopSearchBtn"><i class="fa-solid fa-magnifying-glass"></i></button>
+      </div>
+    </div>
+
+    <!-- Categories Widget Desktop -->
+    <div class="sidebar-widget">
+      <h3 class="widget-title">Categories</h3>
+      <ul class="cat-list" id="desktopCategoryList"></ul>
+    </div>
+
+    <!-- Popular Posts Widget -->
+    <div class="sidebar-widget">
+      <h3 class="widget-title">Popular reads</h3>
+      <div id="popularPosts"></div>
+    </div>
+
+    <!-- Newsletter Widget -->
+    <div class="sidebar-widget">
+      <h3 class="widget-title">Stay updated</h3>
+      <p class="newsletter-text">Get the latest tech news and exclusive deals straight to your inbox.</p>
+      <div class="newsletter-input">
+        <input type="email" placeholder="Your email address">
+        <button>Subscribe</button>
+      </div>
+      <p class="newsletter-note">No spam, unsubscribe anytime.</p>
+    </div>
+  </aside>
+</div>
+
+<footer>
+  © 2025 <span>TechTrove</span> Digital Solutions — African innovation for tomorrow’s enterprises.
+</footer>
+
+<script>
+  // ---------- BLOG POST DATA ----------
+  const allPosts = [
+    { id: 1, title: "M3 MacBook Pro: Is It Worth the Upgrade?", excerpt: "Apple’s latest silicon promises 30% faster performance. We put it to the test for Kenyan professionals.", category: "Reviews", date: "Apr 15, 2025", readTime: "6 min read", img: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=800&q=80", popular: true },
+    { id: 2, title: "Best Smartphones Under KES 50,000 in 2025", excerpt: "Flagship killers are getting better. Our top picks for budget-conscious buyers in Kenya.", category: "Buying Guides", date: "Apr 10, 2025", readTime: "8 min read", img: "https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=800&q=80", popular: true },
+    { id: 3, title: "Mastering Mobile Photography: Tips from Pros", excerpt: "Learn how to take stunning photos with your smartphone using these simple techniques.", category: "Tips & Tricks", date: "Apr 5, 2025", readTime: "5 min read", img: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=800&q=80", popular: false },
+    { id: 4, title: "The Rise of AI in Laptop Processors", excerpt: "How Intel and AMD are integrating NPUs to transform your computing experience.", category: "Tech News", date: "Mar 28, 2025", readTime: "7 min read", img: "https://images.unsplash.com/photo-1587202372634-32705e3bf49c?w=800&q=80", popular: true },
+    { id: 5, title: "Printer Buying Guide: Laser vs Inkjet", excerpt: "Which one saves you money in the long run? We break down costs for home and office use.", category: "Buying Guides", date: "Mar 20, 2025", readTime: "5 min read", img: "https://images.unsplash.com/photo-1612198188060-c7c2a3b66eae?w=800&q=80", popular: false },
+    { id: 6, title: "Gaming in Kenya: Best Budget Gaming Laptops", excerpt: "Entry-level gaming rigs that won't break the bank. Performance tested on popular titles.", category: "Reviews", date: "Mar 15, 2025", readTime: "9 min read", img: "https://images.unsplash.com/photo-1603302576837-37561b2e2302?w=800&q=80", popular: true },
+    { id: 7, title: "Why Refurbished Tech is a Smart Choice", excerpt: "Certified refurbished devices offer great value. Here's what to look for before buying.", category: "Tips & Tricks", date: "Mar 10, 2025", readTime: "6 min read", img: "https://images.unsplash.com/photo-1583394838336-acd977736f90?w=800&q=80", popular: false },
+    { id: 8, title: "Upgrading Your Desktop: What Matters Most?", excerpt: "RAM, SSD, or GPU? Prioritize your upgrades for maximum performance gains.", category: "Tech News", date: "Mar 5, 2025", readTime: "7 min read", img: "https://images.unsplash.com/photo-1587202372634-32705e3bf49c?w=800&q=80", popular: false }
+  ];
+
+  const categories = [...new Set(allPosts.map(post => post.category))];
+  const popularPosts = allPosts.filter(p => p.popular).slice(0, 4);
+
+  let currentPostPage = 1;
+  const postsPerPage = 6;
+  let currentBlogSearch = "";
+  let currentCategoryFilter = "All";
+
+  function filterBlogPosts() {
+    let filtered = [...allPosts];
+    if (currentCategoryFilter !== "All") {
+      filtered = filtered.filter(p => p.category === currentCategoryFilter);
+    }
+    if (currentBlogSearch.trim() !== "") {
+      const query = currentBlogSearch.toLowerCase();
+      filtered = filtered.filter(p => p.title.toLowerCase().includes(query) || p.excerpt.toLowerCase().includes(query));
+    }
+    return filtered;
+  }
+
+  function renderBlogPosts() {
+    const filtered = filterBlogPosts();
+    const totalPages = Math.ceil(filtered.length / postsPerPage);
+    const start = (currentPostPage - 1) * postsPerPage;
+    const paginated = filtered.slice(start, start + postsPerPage);
+    
+    const postsGrid = document.getElementById('postsGrid');
+    postsGrid.innerHTML = paginated.map(post => `
+      <article class="post-card">
+        <div class="post-img">
+          <img src="${post.img}" alt="${post.title}" loading="lazy">
+          <span class="post-category">${post.category}</span>
+        </div>
+        <div class="post-content">
+          <div class="post-meta">
+            <span><i class="fa-regular fa-calendar"></i> ${post.date}</span>
+            <span><i class="fa-regular fa-clock"></i> ${post.readTime}</span>
+          </div>
+          <h3 class="post-title">${post.title}</h3>
+          <p class="post-excerpt">${post.excerpt.substring(0, 100)}${post.excerpt.length > 100 ? '...' : ''}</p>
+          <a href="#" class="read-more">Read more <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </article>
+    `).join('');
+
+    const paginationDiv = document.getElementById('blogPagination');
+    if (totalPages <= 1) {
+      paginationDiv.innerHTML = '';
+      return;
+    }
+    let pagHtml = '';
+    for (let i = 1; i <= totalPages; i++) {
+      pagHtml += `<button class="page-btn ${i === currentPostPage ? 'active' : ''}" data-page="${i}">${i}</button>`;
+    }
+    paginationDiv.innerHTML = pagHtml;
+    document.querySelectorAll('#blogPagination .page-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        currentPostPage = parseInt(btn.dataset.page);
+        renderBlogPosts();
+        window.scrollTo({ top: 400, behavior: 'smooth' });
+      });
+    });
+  }
+
+  function renderCategories(containerId) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+    const categoriesWithCount = categories.map(cat => ({
+      name: cat,
+      count: allPosts.filter(p => p.category === cat).length
+    }));
+    container.innerHTML = `
+      <li><a href="#" data-cat="All" class="sidebar-cat-link" style="font-weight: ${currentCategoryFilter === 'All' ? '700' : '500'}; color: ${currentCategoryFilter === 'All' ? 'var(--teal)' : 'inherit'};">All Posts <span>${allPosts.length}</span></a></li>
+      ${categoriesWithCount.map(cat => `
+        <li><a href="#" data-cat="${cat.name}" class="sidebar-cat-link" style="font-weight: ${currentCategoryFilter === cat.name ? '700' : '500'}; color: ${currentCategoryFilter === cat.name ? 'var(--teal)' : 'inherit'};">${cat.name} <span>${cat.count}</span></a></li>
+      `).join('')}
+    `;
+    document.querySelectorAll(`#${containerId} .sidebar-cat-link`).forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const cat = link.dataset.cat;
+        currentCategoryFilter = cat || "All";
+        currentPostPage = 1;
+        currentBlogSearch = "";
+        // sync both search inputs
+        if (document.getElementById('desktopSearchInput')) document.getElementById('desktopSearchInput').value = "";
+        if (document.getElementById('mobileSearchInput')) document.getElementById('mobileSearchInput').value = "";
+        renderCategories('desktopCategoryList');
+        renderCategories('mobileCategoryList');
+        renderBlogPosts();
+        // collapse mobile categories after selection
+        if (window.innerWidth <= 860) {
+          const container = document.getElementById('categoriesListContainer');
+          const toggleBtn = document.getElementById('toggleCategoriesBtn');
+          if (container) container.classList.remove('open');
+          if (toggleBtn) toggleBtn.innerHTML = '<i class="fa-solid fa-chevron-down"></i> Expand';
+        }
+      });
+    });
+  }
+
+  function renderPopularPosts() {
+    const popularDiv = document.getElementById('popularPosts');
+    if (!popularDiv) return;
+    popularDiv.innerHTML = popularPosts.map(post => `
+      <div class="popular-post">
+        <img src="${post.img}" alt="${post.title}" class="popular-img">
+        <div class="popular-info">
+          <h4>${post.title.length > 45 ? post.title.substring(0, 42) + '...' : post.title}</h4>
+          <div class="date">${post.date}</div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function performSearch(source) {
+    let searchValue = "";
+    if (source === 'desktop') {
+      searchValue = document.getElementById('desktopSearchInput')?.value || "";
+      if (document.getElementById('mobileSearchInput')) document.getElementById('mobileSearchInput').value = searchValue;
+    } else {
+      searchValue = document.getElementById('mobileSearchInput')?.value || "";
+      if (document.getElementById('desktopSearchInput')) document.getElementById('desktopSearchInput').value = searchValue;
+    }
+    currentBlogSearch = searchValue;
+    currentCategoryFilter = "All";
+    currentPostPage = 1;
+    renderCategories('desktopCategoryList');
+    renderCategories('mobileCategoryList');
+    renderBlogPosts();
+  }
+
+  // Collapsible categories on mobile
+  const toggleBtn = document.getElementById('toggleCategoriesBtn');
+  const categoriesContainer = document.getElementById('categoriesListContainer');
+  if (toggleBtn && categoriesContainer) {
+    toggleBtn.addEventListener('click', () => {
+      const isOpen = categoriesContainer.classList.contains('open');
+      if (isOpen) {
+        categoriesContainer.classList.remove('open');
+        toggleBtn.innerHTML = '<i class="fa-solid fa-chevron-down"></i> Expand';
+      } else {
+        categoriesContainer.classList.add('open');
+        toggleBtn.innerHTML = '<i class="fa-solid fa-chevron-up"></i> Collapse';
+      }
+    });
+  }
+
+  // Event listeners
+  document.getElementById('desktopSearchBtn')?.addEventListener('click', () => performSearch('desktop'));
+  document.getElementById('mobileSearchBtn')?.addEventListener('click', () => performSearch('mobile'));
+  document.getElementById('desktopSearchInput')?.addEventListener('keypress', (e) => { if (e.key === 'Enter') performSearch('desktop'); });
+  document.getElementById('mobileSearchInput')?.addEventListener('keypress', (e) => { if (e.key === 'Enter') performSearch('mobile'); });
+
+  renderCategories('desktopCategoryList');
+  renderCategories('mobileCategoryList');
+  renderPopularPosts();
+  renderBlogPosts();
+</script>
+</body>
+</html>

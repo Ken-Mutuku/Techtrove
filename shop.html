@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>TechTrove – Shop | Laptops, Phones, Cameras & More</title>
+<!-- Professional Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+<style>
+  /* ========== GLOBAL VARIABLES & RESET ========== */
+  :root {
+    --teal:      #009B8D;
+    --gold:      #F5A623;
+    --blue:      #1E6CF5;
+    --navy:      #0F2B3D;
+    --bg:        #F9FAFE;
+    --card:      #FFFFFF;
+    --text:      #1E293B;
+    --text-muted:#5A6B7F;
+    --border:    #E6EDF4;
+    --shadow:    0 6px 18px rgba(0,0,0,0.05);
+    --shadow-lg: 0 18px 32px rgba(0,0,0,0.08);
+    --radius:    20px;
+    --nav-h:     72px;
+    --sidebar-width: 270px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'DM Sans', 'Montserrat', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+  a { text-decoration: none; color: inherit; }
+  img { display: block; max-width: 100%; }
+  button { font-family: inherit; cursor: pointer; border: none; background: none; }
+  .container { max-width: 1400px; margin: 0 auto; padding: 0 28px; }
+
+  /* ========== NAVBAR ========== */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255,255,255,0.96);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    height: var(--nav-h);
+  }
+  .nav-inner {
+    height: 100%;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 28px;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    flex-shrink: 0;
+    height: auto;
+  }
+  .logo img {
+    height: 75px;
+    width: auto;
+    display: block;
+  }
+  /* Original text logo hidden, replaced by image */
+  .logo-icon, .logo-text {
+    display: none;
+  }
+  .nav-links {
+    display: flex; align-items: center; gap: 28px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 14px; font-weight: 500; color: var(--text-muted);
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+  .nav-actions { display: flex; align-items: center; gap: 12px; }
+  .nav-icon-btn {
+    width: 38px; height: 38px; border-radius: 12px;
+    background: var(--bg); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--text-muted); font-size: 16px;
+    transition: all 0.2s;
+  }
+  .nav-icon-btn:hover { background: var(--teal); color: #fff; border-color: var(--teal); }
+  .nav-icon-btn .badge {
+    position: absolute; top: -6px; right: -6px;
+    width: 17px; height: 17px; border-radius: 50%;
+    background: var(--gold); color: #fff;
+    font-size: 9px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .icon-wrap { position: relative; }
+  .hamburger { display: none; }
+
+  /* ========== SHOP LAYOUT ========== */
+  .shop-wrapper {
+    display: flex;
+    gap: 32px;
+    padding: 32px 0 60px;
+    position: relative;
+  }
+  
+  /* SIDEBAR - COLLAPSIBLE (desktop) */
+  .filters-sidebar {
+    width: var(--sidebar-width);
+    flex-shrink: 0;
+    position: sticky;
+    top: calc(var(--nav-h) + 24px);
+    background: var(--card);
+    border-radius: 24px;
+    border: 1px solid var(--border);
+    padding: 20px 0 24px;
+    height: fit-content;
+    transition: all 0.25s ease;
+    box-shadow: var(--shadow);
+  }
+  /* collapsed state (desktop) */
+  .filters-sidebar.collapsed {
+    width: 0;
+    padding: 0;
+    overflow: hidden;
+    border: none;
+    opacity: 0;
+    visibility: hidden;
+  }
+  .sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px 16px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 16px;
+  }
+  .sidebar-header h3 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .close-sidebar {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    background: var(--bg);
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  .close-sidebar:hover {
+    background: var(--teal);
+    color: white;
+  }
+  .categories-list {
+    list-style: none;
+    padding: 0 8px;
+  }
+  .categories-list li {
+    margin-bottom: 6px;
+  }
+  .cat-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 16px;
+    border-radius: 14px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-muted);
+    transition: all 0.2s;
+  }
+  .cat-link i {
+    width: 24px;
+    font-size: 16px;
+    color: var(--teal);
+  }
+  .cat-link:hover, .cat-link.active {
+    background: rgba(0,155,141,0.08);
+    color: var(--teal);
+  }
+  
+  /* BUTTON TO OPEN SIDEBAR (when collapsed) */
+  .open-sidebar-desktop {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 40px;
+    padding: 10px 22px;
+    gap: 10px;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--teal);
+    margin-bottom: 20px;
+    width: fit-content;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  .open-sidebar-desktop:hover {
+    background: var(--teal);
+    color: white;
+    border-color: var(--teal);
+  }
+  
+  /* Mobile specific (drawer) */
+  .open-sidebar-mobile {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 40px;
+    padding: 8px 20px;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--teal);
+    width: fit-content;
+    margin-bottom: 20px;
+  }
+  
+  .products-main {
+    flex: 1;
+    min-width: 0;
+  }
+  
+  /* search bar */
+  .search-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 36px;
+  }
+  .search-bar {
+    display: flex;
+    align-items: center;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 60px;
+    padding: 6px 6px 6px 20px;
+    width: 100%;
+    max-width: 440px;
+    transition: box-shadow 0.2s;
+  }
+  .search-bar:focus-within {
+    box-shadow: 0 4px 14px rgba(0,155,141,0.15);
+    border-color: var(--teal);
+  }
+  .search-bar input {
+    flex: 1;
+    border: none;
+    padding: 12px 0;
+    font-size: 14px;
+    background: transparent;
+    outline: none;
+    font-weight: 500;
+  }
+  .search-bar button {
+    background: var(--teal);
+    border: none;
+    color: white;
+    width: 44px;
+    height: 44px;
+    border-radius: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    transition: 0.2s;
+  }
+  .search-bar button:hover { background: #007a6e; }
+
+  /* PRODUCT GRID: 5 columns desktop */
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 24px;
+    margin-bottom: 48px;
+  }
+  .product-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: all 0.25s ease;
+    display: flex;
+    flex-direction: column;
+  }
+  .product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+  }
+  .product-img-wrap {
+    position: relative;
+    aspect-ratio: 1;
+    overflow: hidden;
+    background: #F2F5F9;
+  }
+  .product-img-wrap img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+  }
+  .product-card:hover .product-img-wrap img { transform: scale(1.04); }
+  .product-badge {
+    position: absolute; top: 10px; left: 10px;
+    background: linear-gradient(135deg, var(--teal), #00C2B2);
+    color: #fff; font-size: 10px; font-weight: 700;
+    padding: 3px 10px; border-radius: 30px;
+  }
+  .product-body { padding: 14px; display: flex; flex-direction: column; flex: 1; }
+  .product-name {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px; font-weight: 700;
+    margin-bottom: 5px;
+    color: var(--text);
+  }
+  .product-price {
+    font-size: 15px; font-weight: 800;
+    color: var(--teal);
+    margin-bottom: 6px;
+  }
+  .product-stock {
+    font-size: 11px; font-weight: 500;
+    margin-bottom: 12px;
+  }
+  .stock-in { color: #10B981; }
+  .stock-low { color: #F97316; }
+  .product-actions {
+    display: flex; gap: 8px; margin-top: auto;
+  }
+  .btn-outline {
+    flex: 1; padding: 8px 5px;
+    border: 1.5px solid var(--border); border-radius: 10px;
+    background: transparent; color: var(--text-muted);
+    font-size: 11px; font-weight: 600;
+    transition: all .2s;
+  }
+  .btn-outline:hover { border-color: var(--teal); color: var(--teal); }
+  .btn-cart {
+    flex: 1; padding: 8px 5px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--teal), #00C2B2);
+    color: #fff; font-size: 11px; font-weight: 600;
+    transition: opacity .2s;
+  }
+  .btn-cart:hover { opacity: 0.9; }
+
+  /* responsive */
+  @media (max-width: 1200px) {
+    .products-grid { grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  }
+  @media (max-width: 992px) {
+    .products-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (max-width: 860px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .shop-wrapper { flex-direction: column; gap: 20px; }
+    
+    /* sidebar transforms into mobile drawer */
+    .filters-sidebar {
+      position: fixed;
+      top: var(--nav-h);
+      left: 0;
+      width: 280px;
+      height: calc(100vh - var(--nav-h));
+      z-index: 200;
+      transform: translateX(-100%);
+      transition: transform 0.25s ease;
+      border-radius: 0 20px 20px 0;
+      box-shadow: 0 20px 35px rgba(0,0,0,0.2);
+      overflow-y: auto;
+      visibility: visible;
+      opacity: 1;
+    }
+    .filters-sidebar.mobile-open {
+      transform: translateX(0);
+    }
+    /* hide desktop open button on mobile */
+    .open-sidebar-desktop {
+      display: none;
+    }
+    .open-sidebar-mobile {
+      display: inline-flex;
+    }
+    .products-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .container { padding: 0 20px; }
+  }
+  @media (max-width: 550px) {
+    .products-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .product-body { padding: 10px; }
+    .product-name { font-size: 12px; }
+  }
+
+  .pagination {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 20px;
+  }
+  .page-btn {
+    padding: 8px 16px;
+    border-radius: 40px;
+    background: white;
+    border: 1px solid var(--border);
+    font-weight: 500;
+  }
+  .page-btn.active {
+    background: var(--teal);
+    color: white;
+    border-color: var(--teal);
+  }
+  footer {
+    background: #0F172A; color: rgba(255,255,255,0.65);
+    padding: 28px 24px;
+    text-align: center; font-size: 12.5px;
+    margin-top: 40px;
+  }
+  footer span { color: var(--gold); font-weight: 500; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container nav-inner">
+    <!-- Logo: using your image.png from the same folder -->
+    <a href="index.html" class="logo">
+      <img src="imagebg.png" alt="TechTrove - Digital Solutions" />
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="shop.html" style="color:var(--teal);">Shop</a></li>
+      <li><a href="#">Deals</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="#">Support</a></li>
+    </ul>
+    <div class="nav-actions">
+            <button class="nav-icon-btn" aria-label="Search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+
+        <button class="nav-icon-btn icon-wrap" aria-label="Profile">
+        <i class="fa-regular fa-user"></i>
+        </button>
+
+        <button class="nav-icon-btn icon-wrap" aria-label="Cart">
+        <i class="fa-solid fa-bag-shopping"></i>
+        <span class="badge">3</span>
+        </button>
+
+        <button class="nav-icon-btn hamburger" aria-label="Menu">
+        <i class="fa-solid fa-bars"></i>
+        </button>
+    </div>
+  </div>
+</nav>
+
+<main class="container">
+  <!-- MOBILE open button (only visible on small screens) -->
+  <button class="open-sidebar-mobile" id="openSidebarMobileBtn">
+    <i class="fa-solid fa-sliders-h"></i> Filters & Categories
+  </button>
+  
+  <!-- DESKTOP open button (visible when sidebar is collapsed) -->
+  <button class="open-sidebar-desktop" id="openSidebarDesktopBtn">
+    <i class="fa-solid fa-bars"></i> Filters & Categories
+  </button>
+
+  <div class="shop-wrapper">
+    <!-- SIDEBAR (collapsible on desktop, drawer on mobile) -->
+    <aside class="filters-sidebar" id="filtersSidebar">
+      <div class="sidebar-header">
+        <h3><i class="fa-regular fa-compass"></i> Categories</h3>
+        <div class="close-sidebar" id="closeSidebarBtn">
+          <i class="fa-solid fa-times"></i>
+        </div>
+      </div>
+      <ul class="categories-list">
+        <li><a href="#" class="cat-link active" data-cat="all"><i class="fa-solid fa-grid-2"></i> All Products</a></li>
+        <li><a href="#" class="cat-link" data-cat="laptops"><i class="fa-solid fa-laptop"></i> Laptops</a></li>
+        <li><a href="#" class="cat-link" data-cat="phones"><i class="fa-solid fa-mobile-screen"></i> Smartphones</a></li>
+        <li><a href="#" class="cat-link" data-cat="cameras"><i class="fa-solid fa-camera"></i> Cameras</a></li>
+        <li><a href="#" class="cat-link" data-cat="printers"><i class="fa-solid fa-print"></i> Printers</a></li>
+        <li><a href="#" class="cat-link" data-cat="desktops"><i class="fa-solid fa-desktop"></i> Desktops</a></li>
+        <li><a href="#" class="cat-link" data-cat="monitors"><i class="fa-solid fa-display"></i> Monitors</a></li>
+        <li><a href="#" class="cat-link" data-cat="keyboards"><i class="fa-solid fa-keyboard"></i> Keyboards & Mice</a></li>
+      </ul>
+    </aside>
+
+    <!-- PRODUCTS + SEARCH -->
+    <div class="products-main">
+      <div class="search-container">
+        <div class="search-bar">
+          <input type="text" id="searchInput" placeholder="Search laptops, phones, cameras...">
+          <button id="searchBtn"><i class="fa-solid fa-magnifying-glass"></i></button>
+        </div>
+      </div>
+      <div class="products-grid" id="productsGrid"></div>
+      <div class="pagination" id="pagination"></div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  © 2025 <span>TechTrove</span> Digital Solutions — Premium tech for Kenya.
+</footer>
+
+<script>
+  // ---------- Product Data (KES pricing, same as before) ----------
+  const allProducts = [
+    { id: 1, name: "MacBook Pro M3", price: "KES 169,900", category: "laptops", stock: "In Stock", stockClass: "stock-in", img: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=600&q=80", badge: "Hot" },
+    { id: 2, name: "iPhone 15 Pro", price: "KES 155,000", category: "phones", stock: "Low Stock", stockClass: "stock-low", img: "https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=600&q=80", badge: "New" },
+    { id: 3, name: "Sony A7 IV Camera", price: "KES 324,900", category: "cameras", stock: "In Stock", stockClass: "stock-in", img: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=600&q=80", badge: "Pro" },
+    { id: 4, name: "HP LaserJet Pro", price: "KES 45,500", category: "printers", stock: "In Stock", stockClass: "stock-in", img: "https://images.unsplash.com/photo-1612198188060-c7c2a3b66eae?w=600&q=80", badge: null },
+    { id: 5, name: "Dell XPS Desktop", price: "KES 214,500", category: "desktops", stock: "In Stock", stockClass: "stock-in", img: "https://images.unsplash.com/photo-1587202372634-32705e3bf49c?w=600&q=80", badge: "Power" },
+    { id: 6, name: "Samsung Galaxy S24 Ultra", price: "KES 178,000", category: "phones", stock: "In Stock", stockClass: "stock-in", img: "https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=600&q=80", badge: "AI" },
+    { id: 7, name: "LG UltraFine Monitor 4K", price: "KES 89,900", category: "monitors", stock: "In Stock", stockClass: "stock-in", img: "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=600&q=80", badge: null },
+    { id: 8, name: "Logitech MX Keys", price: "KES 15,900", category: "keyboards", stock: "In Stock", stockClass: "stock-in", img: "https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=600&q=80", badge: null },
+    { id: 9, name: "Canon EOS R6", price: "KES 289,000", category: "cameras", stock: "Low Stock", stockClass: "stock-low", img: "https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=600&q=80", badge: "Pro" },
+    { id: 10, name: "Asus ROG Zephyrus", price: "KES 279,500", category: "laptops", stock: "In Stock", stockClass: "stock-in", img: "https://images.unsplash.com/photo-1603302576837-37561b2e2302?w=600&q=80", badge: "Gaming" },
+    { id: 11, name: "iPad Pro 12.9", price: "KES 129,900", category: "laptops", stock: "In Stock", stockClass: "stock-in", img: "https://images.unsplash.com/photo-1544244015-0df4b3ff0b8e?w=600&q=80", badge: null },
+    { id: 12, name: "Epson EcoTank L3210", price: "KES 39,500", category: "printers", stock: "In Stock", stockClass: "stock-in", img: "https://images.unsplash.com/photo-1587145829368-2c5f0f6d6c0d?w=600&q=80", badge: null },
+    { id: 13, name: "Dell UltraSharp 32", price: "KES 129,000", category: "monitors", stock: "Low Stock", stockClass: "stock-low", img: "https://images.unsplash.com/photo-1583394838336-acd977736f90?w=600&q=80", badge: "Design" },
+    { id: 14, name: "Google Pixel 8 Pro", price: "KES 124,900", category: "phones", stock: "In Stock", stockClass: "stock-in", img: "https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=600&q=80", badge: "New" },
+    { id: 15, name: "Mechanical Keyboard K2", price: "KES 12,500", category: "keyboards", stock: "In Stock", stockClass: "stock-in", img: "https://images.unsplash.com/photo-1585223698985-7f2f8f6fa3c0?w=600&q=80", badge: null },
+    { id: 16, name: "HP Pavilion Desktop", price: "KES 88,000", category: "desktops", stock: "In Stock", stockClass: "stock-in", img: "https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=600&q=80", badge: null }
+  ];
+
+  // DOM elements
+  const productsGrid = document.getElementById('productsGrid');
+  const paginationDiv = document.getElementById('pagination');
+  const searchInput = document.getElementById('searchInput');
+  const searchBtn = document.getElementById('searchBtn');
+
+  let currentCategory = "all";
+  let currentSearch = "";
+  let currentPage = 1;
+  const productsPerPage = 15;
+
+  function filterProducts() {
+    let filtered = [...allProducts];
+    if (currentCategory !== "all") {
+      filtered = filtered.filter(p => p.category === currentCategory);
+    }
+    if (currentSearch.trim() !== "") {
+      const query = currentSearch.toLowerCase();
+      filtered = filtered.filter(p => p.name.toLowerCase().includes(query));
+    }
+    return filtered;
+  }
+
+  function renderProducts() {
+    const filtered = filterProducts();
+    const totalPages = Math.ceil(filtered.length / productsPerPage);
+    const start = (currentPage - 1) * productsPerPage;
+    const paginated = filtered.slice(start, start + productsPerPage);
+    
+    productsGrid.innerHTML = paginated.map(product => `
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <img src="${product.img}" alt="${product.name}" loading="lazy">
+          ${product.badge ? `<span class="product-badge">${product.badge}</span>` : ''}
+        </div>
+        <div class="product-body">
+          <div class="product-name">${product.name}</div>
+          <div class="product-price">${product.price}</div>
+          <div class="product-stock ${product.stockClass}"><i class="fa-regular ${product.stock === 'In Stock' ? 'fa-circle-check' : 'fa-clock'}"></i> ${product.stock}</div>
+          <div class="product-actions">
+            <button class="btn-outline">View More</button>
+            <button class="btn-cart">Add to cart</button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+
+    if (totalPages <= 1) {
+      paginationDiv.innerHTML = '';
+      return;
+    }
+    let paginationHtml = '';
+    for (let i = 1; i <= totalPages; i++) {
+      paginationHtml += `<button class="page-btn ${i === currentPage ? 'active' : ''}" data-page="${i}">${i}</button>`;
+    }
+    paginationDiv.innerHTML = paginationHtml;
+    document.querySelectorAll('.page-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        currentPage = parseInt(btn.dataset.page);
+        renderProducts();
+        window.scrollTo({ top: 300, behavior: 'smooth' });
+      });
+    });
+  }
+
+  function initCategoryListeners() {
+    document.querySelectorAll('.cat-link').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const cat = link.dataset.cat;
+        currentCategory = cat || "all";
+        currentPage = 1;
+        document.querySelectorAll('.cat-link').forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+        renderProducts();
+        // close mobile drawer after category selection
+        if (window.innerWidth <= 860 && sidebar) {
+          sidebar.classList.remove('mobile-open');
+        }
+      });
+    });
+  }
+
+  function performSearch() {
+    currentSearch = searchInput.value;
+    currentPage = 1;
+    renderProducts();
+  }
+
+  // ----- SIDEBAR COLLAPSE (DESKTOP) + OPEN / CLOSE ICON -----
+  const sidebar = document.getElementById('filtersSidebar');
+  const closeSidebarBtn = document.getElementById('closeSidebarBtn');
+  const openSidebarDesktopBtn = document.getElementById('openSidebarDesktopBtn');
+  const openSidebarMobileBtn = document.getElementById('openSidebarMobileBtn');
+
+  // Desktop: close button collapses sidebar
+  if (closeSidebarBtn && sidebar) {
+    closeSidebarBtn.addEventListener('click', () => {
+      if (window.innerWidth > 860) {
+        sidebar.classList.add('collapsed');
+        // show the "open sidebar" button on desktop
+        if (openSidebarDesktopBtn) openSidebarDesktopBtn.style.display = 'inline-flex';
+      } else {
+        sidebar.classList.remove('mobile-open');
+      }
+    });
+  }
+
+  // Desktop: open button (when collapsed)
+  if (openSidebarDesktopBtn) {
+    openSidebarDesktopBtn.addEventListener('click', () => {
+      if (window.innerWidth > 860) {
+        sidebar.classList.remove('collapsed');
+        openSidebarDesktopBtn.style.display = 'none';
+      }
+    });
+  }
+
+  // Mobile: open button (drawer)
+  if (openSidebarMobileBtn && sidebar) {
+    openSidebarMobileBtn.addEventListener('click', () => {
+      sidebar.classList.add('mobile-open');
+    });
+  }
+
+  // Click outside mobile drawer to close (optional)
+  document.addEventListener('click', function(e) {
+    if (window.innerWidth <= 860 && sidebar && sidebar.classList.contains('mobile-open')) {
+      if (!sidebar.contains(e.target) && e.target !== openSidebarMobileBtn && !openSidebarMobileBtn?.contains(e.target)) {
+        sidebar.classList.remove('mobile-open');
+      }
+    }
+  });
+
+  function handleResponsive() {
+    if (window.innerWidth > 860) {
+      // desktop: ensure drawer classes are off, handle default sidebar visibility
+      sidebar?.classList.remove('mobile-open');
+      const isCollapsed = sidebar?.classList.contains('collapsed');
+      if (openSidebarDesktopBtn) {
+        openSidebarDesktopBtn.style.display = isCollapsed ? 'inline-flex' : 'none';
+      }
+    } else {
+      // mobile: reset collapsed class, ensure drawer not open by default
+      sidebar?.classList.remove('collapsed');
+      if (openSidebarDesktopBtn) openSidebarDesktopBtn.style.display = 'none';
+    }
+  }
+  window.addEventListener('resize', handleResponsive);
+  handleResponsive();
+
+  // attach search handlers
+  searchBtn.addEventListener('click', performSearch);
+  searchInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') performSearch(); });
+
+  initCategoryListeners();
+  renderProducts();
+</script>
+</body>
+</html>
